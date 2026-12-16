@@ -268,7 +268,7 @@ const emit = defineEmits([
   'reload-player',
 ])
 
-const USING_ELECTRON = process.env.IS_ELECTRON
+const USING_ELECTRON = process.env.IS_ELECTRON && !process.env.IS_IOS
 
 const { locale, t } = useI18n()
 

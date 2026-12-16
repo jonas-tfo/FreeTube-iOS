@@ -101,7 +101,7 @@ async function createSession({ withPlayer = false, location = undefined, safetyM
     // That behavior is highly undesirable for FreeTube, as we want to create a new session every time to limit tracking.
     enable_session_cache: false,
     retrieve_innertube_config: !generateSessionLocally,
-    user_agent: navigator.userAgent,
+    user_agent: process.env.IS_IOS ? window.ftElectron.userAgent : navigator.userAgent,
 
     retrieve_player: !!withPlayer,
     location: location,

@@ -320,7 +320,7 @@ const state = {
   currentLocale: 'system',
   defaultInvidiousInstance: '',
   defaultVolume: 1,
-  uiScale: 100,
+  uiScale: process.env.IS_IOS ? 80 : 100,
   userPlaylistsSortBy: 'latest_played_first',
   userHistorySortBy: 'latest_played_first',
 }

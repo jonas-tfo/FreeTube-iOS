@@ -36,7 +36,7 @@ export async function loadLocale(locale) {
   let path
 
   // locales are only compressed in our production Electron builds
-  if (process.env.IS_ELECTRON && process.env.NODE_ENV !== 'development') {
+  if (process.env.IS_ELECTRON && !process.env.IS_IOS && process.env.NODE_ENV !== 'development') {
     path = `/static/locales/${locale}.json.br`
   } else {
     path = `/static/locales/${locale}.json`

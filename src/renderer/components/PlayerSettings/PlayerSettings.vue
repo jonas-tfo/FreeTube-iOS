@@ -277,7 +277,7 @@ import store from '../../store/index'
 const { t } = useI18n()
 
 /** @type {boolean} */
-const USING_ELECTRON = process.env.IS_ELECTRON
+const USING_ELECTRON = process.env.IS_ELECTRON && !process.env.IS_IOS
 
 /** @type {import('vue').ComputedRef<boolean>} */
 const proxyVideos = computed(() => store.getters.getProxyVideos)
@@ -393,8 +393,8 @@ const defaultViewingMode = computed(() => {
   /** @type {'default' | 'theatre' | 'fullwindow' | 'fullscreen' | 'pip' | 'external_player'} */
   const defaultViewingMode = store.getters.getDefaultViewingMode
 
-  if ((defaultViewingMode === 'external_player' && (!process.env.IS_ELECTRON || externalPlayer.value === '')) ||
-    (!process.env.IS_ELECTRON && (defaultViewingMode === 'fullscreen' || defaultViewingMode === 'pip'))) {
+  if ((defaultViewingMode === 'external_player' && (!USING_ELECTRON || externalPlayer.value === '')) ||
+    (!USING_ELECTRON && (defaultViewingMode === 'fullscreen' || defaultViewingMode === 'pip'))) {
     return 'default'
   }
 
@@ -408,7 +408,7 @@ const viewingModeNames = computed(() => {
     t('Video.Player.Full Window'),
     t('Settings.Player Settings.Default Viewing Mode.Full Window (Always On)'),
 
-    ...process.env.IS_ELECTRON
+    ...USING_ELECTRON
       ? [
           t('Settings.Player Settings.Default Viewing Mode.Full Screen'),
           t('Settings.Player Settings.Default Viewing Mode.Full Screen (Always On)'),
@@ -417,7 +417,7 @@ const viewingModeNames = computed(() => {
       : []
   ]
 
-  if (process.env.IS_ELECTRON && externalPlayer.value !== '') {
+  if (USING_ELECTRON && externalPlayer.value !== '') {
     viewingModeNames.push(
       t('Settings.Player Settings.Default Viewing Mode.External Player', { externalPlayerName: externalPlayer.value })
     )
@@ -433,7 +433,7 @@ const viewingModeValues = computed(() => {
     'fullwindow',
     'fullwindow_always_on',
 
-    ...process.env.IS_ELECTRON
+    ...USING_ELECTRON
       ? [
           'fullscreen',
           'fullscreen_always_on',
@@ -442,7 +442,7 @@ const viewingModeValues = computed(() => {
       : []
   ]
 
-  if (process.env.IS_ELECTRON && externalPlayer.value !== '') {
+  if (USING_ELECTRON && externalPlayer.value !== '') {
     viewingModeValues.push('external_player')
   }
 
@@ -612,12 +612,12 @@ async function handleUpdateScreenshotFormat(format) {
 
 const screenshotModeNames = computed(() => [
   t('Settings.Player Settings.Screenshot.Modes.Ask Path'),
-  ...process.env.IS_ELECTRON ? [t('Settings.Player Settings.Screenshot.Modes.Save To Folder')] : [],
+  ...USING_ELECTRON ? [t('Settings.Player Settings.Screenshot.Modes.Save To Folder')] : [],
   t('Settings.Player Settings.Screenshot.Modes.Clipboard'),
 ])
 const screenshotModeValues = computed(() => [
   'prompt_folder',
-  ...process.env.IS_ELECTRON ? ['default_folder'] : [],
+  ...USING_ELECTRON ? ['default_folder'] : [],
   'clipboard'
 ])
 
@@ -646,7 +646,7 @@ const screenshotFolder = computed(() => store.getters.getScreenshotFolderPath)
 
 function chooseScreenshotFolder() {
   // only use with electron
-  if (process.env.IS_ELECTRON) {
+  if (USING_ELECTRON) {
     window.ftElectron.chooseDefaultFolder()
   }
 }

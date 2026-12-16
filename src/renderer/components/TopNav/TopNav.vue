@@ -310,7 +310,7 @@ const activeDataListProperties = computed(() => {
 const isArrowBackwardDisabled = ref(true)
 const isArrowForwardDisabled = ref(true)
 
-if (process.env.IS_ELECTRON || 'navigation' in window) {
+if ((process.env.IS_ELECTRON && !process.env.IS_IOS) || 'navigation' in window) {
   watch(route, () => {
     setNavigationHistoryDropdownOptions()
 
@@ -329,7 +329,7 @@ let isLoadingNavigationHistory = false
 let pendingNavigationHistoryLabel = null
 
 async function setNavigationHistoryDropdownOptions() {
-  if (process.env.IS_ELECTRON) {
+  if (process.env.IS_ELECTRON && !process.env.IS_IOS) {
     isLoadingNavigationHistory = true
     const dropdownOptions = await window.ftElectron.getNavigationHistory()
 

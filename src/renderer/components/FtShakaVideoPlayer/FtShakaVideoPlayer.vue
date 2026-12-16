@@ -12,7 +12,7 @@
       ref="video"
       class="player"
       preload="auto"
-      crossorigin="anonymous"
+      :crossorigin="CROSS_ORIGIN"
       playsinline
       :autoplay="autoplayVideos ? true : null"
       :poster="thumbnail"
@@ -300,6 +300,9 @@ const emit = defineEmits([
 const HTTP_IN_HEX = 0x68747470
 
 const USE_OVERFLOW_MENU_WIDTH_THRESHOLD = 634
+
+// Electron runs with web security disabled, in WKWebView a CORS request would make the legacy formats fail to load
+const CROSS_ORIGIN = process.env.IS_IOS ? null : 'anonymous'
 
 const RequestType = shaka.net.NetworkingEngine.RequestType
 const AdvancedRequestType = shaka.net.NetworkingEngine.AdvancedRequestType
@@ -742,9 +745,10 @@ function getPlayerConfig(format, useAutoQuality = false) {
     // YouTube uses these values and they seem to work well in FreeTube too,
     // so we might as well use them
     streaming: {
-      bufferingGoal: 180,
+      // iOS kills the web process when it uses too much memory, so keep less video around there
+      bufferingGoal: process.env.IS_IOS ? 60 : 180,
       rebufferingGoal: 0.02,
-      bufferBehind: 300
+      bufferBehind: process.env.IS_IOS ? 60 : 300
     },
     manifest: {
       disableVideo: format === 'audio',

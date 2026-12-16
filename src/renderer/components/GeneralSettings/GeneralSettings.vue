@@ -187,7 +187,7 @@ import { translateWindowTitle } from '../../helpers/strings'
 
 const currentInvidiousInstanceInputRef = useTemplateRef('currentInvidiousInstanceInput')
 
-const USING_ELECTRON = !!process.env.IS_ELECTRON
+const USING_ELECTRON = !!process.env.IS_ELECTRON && !process.env.IS_IOS
 const SUPPORTS_LOCAL_API = !!process.env.SUPPORTS_LOCAL_API
 const IS_MAC = process.platform === 'darwin'
 

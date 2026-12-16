@@ -30,3 +30,7 @@ debug/
 lefthook-local.yml
 
 locale-errors.json
+
+# iOS
+ios/web
+xcuserdata/

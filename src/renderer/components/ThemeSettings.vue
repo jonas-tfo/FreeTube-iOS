@@ -39,7 +39,7 @@
         />
       </div>
     </div>
-    <template v-if="usingElectron">
+    <template v-if="SUPPORTS_UI_SCALE">
       <FtFlexBox>
         <FtSlider
           :label="$t('Settings.Theme Settings.UI Scale')"
@@ -280,7 +280,8 @@ function updateUiScale(value) {
 }
 
 /** @type {boolean} */
-const usingElectron = process.env.IS_ELECTRON
+const usingElectron = process.env.IS_ELECTRON && !process.env.IS_IOS
+const SUPPORTS_UI_SCALE = !!process.env.IS_ELECTRON
 
 const RESTART_PROMPT_VALUES = [
   'restart',

@@ -187,7 +187,7 @@ import { ctrlFHandler, debounce } from '../../helpers/utils'
 
 import store from '../../store/index'
 
-const USING_ELECTRON = !!process.env.IS_ELECTRON
+const USING_ELECTRON = !!process.env.IS_ELECTRON && !process.env.IS_IOS
 const SETTINGS_MOBILE_WIDTH_THRESHOLD = 1015
 const SETTINGS_SEARCH_DEBOUNCE_MS = 150
 
@@ -230,7 +230,7 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'circle-play'],
       component: PlayerSettings
     },
-    ...(process.env.IS_ELECTRON
+    ...(USING_ELECTRON
       ? [{
           type: 'external-player',
           title: t('Settings.External Player Settings.External Player Settings'),
@@ -268,7 +268,7 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'database'],
       component: DataSettings
     },
-    ...(process.env.IS_ELECTRON
+    ...(USING_ELECTRON
       ? [
           {
             type: 'proxy',
@@ -291,7 +291,7 @@ const settingsComponentsData = computed(() => {
       icon: ['fas', 'key'],
       component: PasswordSettings
     },
-    ...(process.env.IS_ELECTRON
+    ...(USING_ELECTRON
       ? [{
           type: 'experimental',
           title: t('Settings.Experimental Settings.Experimental Settings'),
